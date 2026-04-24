@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Preprocessing</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body style="background: linear-gradient(135deg, #f0f4f8 0%, #e0e9f3 100%); min-height: 100vh;">
+    <!-- Common Top Navigation - Show all main modules -->
+       <!-- Common Top Navigation - Main Modules on Top Right -->
+    <nav class="navbar navbar-dark bg-dark py-3">
+        <div class="container-fluid">
+            <!-- Logo on Left -->
+            <a class="navbar-brand fw-bold fs-4" href="{{ url_for('index') }}">
+                ⛽ Fuel Consumption Prediction
+            </a>
+
+            <!-- Main Modules on Right -->
+            <div class="d-flex align-items-center">
+                <ul class="nav nav-pills me-4" id="moduleTabs">
+                    <li class="nav-item">
+                        <a class="nav-link nav-module" href="{{ url_for('index') }}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-module" href="{{ url_for('upload') }}">Data Management</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-module" href="{{ url_for('driver_classification') }}">Feature Engineering</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-module" href="{{ url_for('visual_representation') }}">Model Development</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-module" href="{{ url_for('history') }}">Reports</a>
+                    </li>
+                </ul>
+                <a href="{{ url_for('logout') }}" class="btn btn-danger btn-sm">Sign Out</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <h2 class="mb-4">🔧 Data Preprocessing</h2>
+        <p class="text-muted">File: <strong>{{ filename }}</strong> | Shape: {{ shape[0] }} rows × {{ shape[1] }} columns</p>
+
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header bg-warning">
+                        <h5>Missing Values</h5>
+                    </div>
+                    <div class="card-body">
+                        {% if has_missing %}
+                            <div class="alert alert-warning">Some missing values found</div>
+                        {% else %}
+                            <div class="alert alert-success">No missing values found</div>
+                        {% endif %}
+                        <ul class="list-group mt-3">
+                            {% for col, count in missing_values.items() %}
+                                <li class="list-group-item d-flex justify-content-between">
+                                    {{ col }} 
+                                    <span class="badge bg-{{ 'danger' if count > 0 else 'success' }}">{{ count }}</span>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header bg-info text-white">
+                        <h5>Data Types</h5>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr><th>Column</th><th>Type</th></tr>
+                            </thead>
+                            <tbody>
+                                {% for col, dtype in data_types.items() %}
+                                <tr>
+                                    <td>{{ col }}</td>
+                                    <td><span class="badge bg-secondary">{{ dtype }}</span></td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-5">
+            <h5>Statistical Summary (Original Data)</h5>
+            <div class="table-responsive">
+                {{ describe|safe }}
+            </div>
+        </div>
+
+        <div class="mt-5 text-end">
+            <a href="#" class="btn btn-success btn-lg px-5">
+                Next → Feature Engineering
+            </a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
